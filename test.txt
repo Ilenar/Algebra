@@ -1,0 +1,6 @@
+SET x 42
+SET y 3.14
+POW x_2 x 2
+SUM result x_2 y
+OUT result
+OUT result out
