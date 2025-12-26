@@ -1,1 +1,23 @@
 .DS_Store
+# macOS
+.DS_Store
+
+# build artifacts
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+Makefile
+compile_commands.json
+
+# IDE / tools
+.cache/
+.vscode/
+.idea/
+
+# binaries
+*.o
+*.a
+*.so
+*.dylib
+*.exe
