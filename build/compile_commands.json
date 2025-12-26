@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/Users/lenarilbaev/Documents/C++/MATHNEW_2/build",
+  "command": "/usr/bin/clang++  -I/Users/lenarilbaev/Documents/C++/MATHNEW_2 -I/Users/lenarilbaev/Documents/C++/MATHNEW_2/interface -I/Users/lenarilbaev/Documents/C++/MATHNEW_2/algebra -g -std=c++17 -arch arm64 -o CMakeFiles/mathnew_core.dir/algebra/engine.cpp.o -c /Users/lenarilbaev/Documents/C++/MATHNEW_2/algebra/engine.cpp",
+  "file": "/Users/lenarilbaev/Documents/C++/MATHNEW_2/algebra/engine.cpp",
+  "output": "CMakeFiles/mathnew_core.dir/algebra/engine.cpp.o"
+},
+{
+  "directory": "/Users/lenarilbaev/Documents/C++/MATHNEW_2/build",
+  "command": "/usr/bin/clang++  -I/Users/lenarilbaev/Documents/C++/MATHNEW_2 -I/Users/lenarilbaev/Documents/C++/MATHNEW_2/interface -I/Users/lenarilbaev/Documents/C++/MATHNEW_2/algebra -g -std=c++17 -arch arm64 -o CMakeFiles/mathnew_app.dir/main.cpp.o -c /Users/lenarilbaev/Documents/C++/MATHNEW_2/main.cpp",
+  "file": "/Users/lenarilbaev/Documents/C++/MATHNEW_2/main.cpp",
+  "output": "CMakeFiles/mathnew_app.dir/main.cpp.o"
+}
+]

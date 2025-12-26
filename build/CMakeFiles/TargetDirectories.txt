@@ -1,0 +1,4 @@
+/Users/lenarilbaev/Documents/C++/MATHNEW_2/build/CMakeFiles/mathnew_core.dir
+/Users/lenarilbaev/Documents/C++/MATHNEW_2/build/CMakeFiles/mathnew_app.dir
+/Users/lenarilbaev/Documents/C++/MATHNEW_2/build/CMakeFiles/edit_cache.dir
+/Users/lenarilbaev/Documents/C++/MATHNEW_2/build/CMakeFiles/rebuild_cache.dir

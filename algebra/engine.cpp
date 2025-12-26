@@ -5,12 +5,14 @@
 #include <cmath>
 #include <exception>
 #include <iostream>
+#include <limits>
 #include <sstream>
 #include <utility>
 #include <variant>
 
-// Внутренние зависимости: исключения и "база функций/параметров".
+// Внутренние зависимости: исключения, учебная алгебра и "база функций/параметров".
 #include "algebra/exception.hpp"
+#include "algebra/algebra.hpp"
 #include "database/funcDB.hpp"
 #include "database/paramsDB.hpp"
 
@@ -18,10 +20,23 @@ namespace
 {
     // Простейшие операции, которые регистрируем в базе функций.
     auto op_set(float value) -> float { return value; }
-    auto op_sum(float lhs, float rhs) -> float { return lhs + rhs; }
+    // Сумма через учебную реализацию из algebra.hpp.
+    auto op_sum(float lhs, float rhs) -> float { return alg::sum(lhs, rhs); }
     auto op_pow(float base, float exponent) -> float
     {
-        // Используем std::pow для вычисления степени.
+        // Если степень целая и неотрицательная, используем учебную реализацию.
+        double int_part = 0.0;
+        const double exp_value = static_cast<double>(exponent);
+        if (std::modf(exp_value, &int_part) == 0.0 && int_part >= 0.0)
+        {
+            const double max_size = static_cast<double>(std::numeric_limits<std::size_t>::max());
+            if (int_part <= max_size)
+            {
+                // Целая степень: применяем alg::pow.
+                return alg::pow(base, static_cast<std::size_t>(int_part));
+            }
+        }
+        // Иначе используем std::pow для дробных степеней.
         return static_cast<float>(std::pow(base, exponent));
     }
 

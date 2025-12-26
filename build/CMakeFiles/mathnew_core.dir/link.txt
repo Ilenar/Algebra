@@ -1,0 +1,2 @@
+/usr/bin/ar qc libmathnew_core.a CMakeFiles/mathnew_core.dir/algebra/engine.cpp.o
+/usr/bin/ranlib libmathnew_core.a
