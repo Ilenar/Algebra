@@ -1,12 +1,12 @@
+// Утилитарные функции для разбора строк и сигнатур функций.
 #ifndef TOOL_HPP
 #define TOOL_HPP
 
+// Стандартные библиотеки для строк, контейнеров и работы с типами.
 #include <string>
 #include <vector>
-#include <algorithm>
 #include <type_traits>
 #include <tuple>
-#include <cctype>
 
 namespace tool
 {
@@ -73,10 +73,10 @@ namespace tool
             return -1; // Неподдерживаемый тип
     }
     // Проверяет, что строка ограничена указанными символами.
-    bool isBounded(std::string line, char bound);
+    inline bool isBounded(std::string line, char bound);
 
     // Делит строку по разделителю, учитывая кавычки.
-    std::vector<std::string> split(std::string line, char separator) // используй syntax
+    inline std::vector<std::string> split(std::string line, char separator) // используй syntax
     {
         // Результирующий список токенов.
         std::vector<std::string> list;
@@ -134,60 +134,12 @@ namespace tool
     }
 
     // Проверяет наличие ограничителей в начале и конце строки.
-    bool isBounded(std::string line, char bound)
+    inline bool isBounded(std::string line, char bound)
     {
+        // Возвращаем true, если строка начинается и заканчивается на bound.
         return !line.empty() && line[0] == bound && line[line.size() - 1] == bound;
-    }
-
-    // Приводит строку к верхнему регистру.
-    std::string toUppercase(std::string line)
-    {
-        std::transform(line.begin(), line.end(), line.begin(), ::toupper);
-        return line;
-    }
-
-    template <typename T>
-    // Унифицированное преобразование строки в число.
-    T STOI(const std::string &line)
-    {
-        if constexpr (std::is_same_v<T, int>)
-        {
-            // Конвертация в int.
-            return std::stoi(line);
-        }
-        else if constexpr (std::is_same_v<T, double>)
-        {
-            // Конвертация в double.
-            return std::stod(line);
-        }
-        else
-        {
-            // Запрещаем неподдерживаемые типы на этапе компиляции.
-            static_assert(std::is_same_v<T, int> || std::is_same_v<T, double>, "Unsupported type for STOI");
-        }
-    }
-    // Возвращает срез массива строк [X, Y].
-    std::vector<std::string> slicing(std::vector<std::string> &arr,
-                                     int X, int Y)
-    {
-
-        // Начальный и конечный итераторы.
-        // Итератор на начало диапазона.
-        auto start = arr.begin() + X;
-        // Итератор на конец диапазона (включительно).
-        auto end = arr.begin() + Y + 1;
-
-        // Для хранения среза.
-        // Результирующий вектор нужного размера.
-        std::vector<std::string> result(Y - X + 1);
-
-        // Копируем элементы с помощью std::copy.
-        // Копируем элементы в результат.
-        std::copy(start, end, result.begin());
-        // Возвращаем итоговый срез.
-        // Возвращаем срез.
-        return result;
     }
 } // namespace stx
 
+// Конец заголовка утилит.
 #endif // SYNTAX_HPP

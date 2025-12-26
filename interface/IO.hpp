@@ -1,11 +1,14 @@
+// Базовые интерфейсы ввода/вывода для пайплайна.
 #ifndef IO_HPP
 #define IO_HPP
 
+// Стандартные зависимости для строк и контейнеров.
 #include <fstream>
 #include <string>
 #include <vector>
 #include "../algebra/exception.hpp"
 
+// Пространство имен для интерфейсов ввода/вывода.
 namespace IO
 {
     // Интерфейс чтения данных из источника.
@@ -37,4 +40,5 @@ namespace IO
     
 }
 
+// Конец заголовка IO.
 #endif // LIBRARY_HPP

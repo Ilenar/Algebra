@@ -1,10 +1,13 @@
+// Парсер строк исходного кода в набор токенов.
 #ifndef PARSER_HPP
 #define PARSER_HPP
 
+// Стандартные библиотеки для строк и контейнеров.
 #include <iostream>
 #include <vector>
 #include <string>
-#include"tool.hpp"
+// Утилиты разбиения строк.
+#include "tool.hpp"
 
 namespace prs
 {
@@ -68,10 +71,12 @@ namespace prs
                 // Переносим и чистим каждый токен.
                 for (size_t j = 0; j < splitLine.size(); j++)
                 {
+                    // Берем очередной токен строки.
                     std::string token = splitLine[j];
                     // Удаляем CR, если он есть в конце.
                     if (!token.empty() && token.back() == '\r')
                     {
+                        // Удаляем символ переноса каретки.
                         token.pop_back();
                     }
                     // Сохраняем очищенный токен.
@@ -87,4 +92,5 @@ namespace prs
 
 }
 
+// Конец заголовка парсера.
 #endif // PARSER_HPP

@@ -1,6 +1,8 @@
+// Простая "база функций": хранит функции по имени и сигнатуре.
 #ifndef FUNCDB_HPP
 #define FUNCDB_HPP
 
+// Стандартные библиотеки для контейнеров, функций и утилит.
 #include <string>
 #include <map>
 #include <functional>
@@ -12,10 +14,12 @@
 #include <list>
 #include <utility>
 #include <algorithm>
+// Параметры и типы.
 #include "paramsDB.hpp"
 #include "../Types.hpp"
-#include "../algebra/exception.hpp"
-#include "../interface/tool.hpp"
+// Доменные исключения и утилиты сигнатур.
+#include "algebra/exception.hpp"
+#include "interface/tool.hpp"
 
 namespace db
 {
@@ -79,9 +83,10 @@ namespace db
         ~Func() {};
         template <typename... Args>
         // Выполняет функцию, передавая аргументы.
-        auto execute(Args... args) -> Param
+        auto execute(Args &&...args) -> Param
         {
-            return func_(args...);
+            // Пробрасываем аргументы в хранимый std::function.
+            return func_(std::forward<Args>(args)...);
         }
 
     private:
@@ -102,10 +107,12 @@ namespace db
         // Возвращает функцию по имени и сигнатуре или кидает исключение.
         auto get(const Name &name, Signature signature) -> Func
         {
+            // Формируем ключ поиска.
             FunctionKey key(name, signature);
             auto it = Funcs.find(key);
             if (it == Funcs.end())
             {
+                // Если функция не найдена, сообщаем об ошибке.
                 throw exc::func_not_found(name); // исправить
             }
             // Возвращаем копию найденной функции.
@@ -118,7 +125,7 @@ namespace db
         {
             FunctionKey key(name, signature);
             // Создаем Func-обертку и кладем в контейнер.
-            Funcs[key] = Func(func, manager);
+            Funcs.insert_or_assign(std::move(key), Func(func, manager));
         }
 
     private:
@@ -126,4 +133,5 @@ namespace db
         std::map<FunctionKey, Func> Funcs;
     };
 }
+// Конец заголовка базы функций.
 #endif

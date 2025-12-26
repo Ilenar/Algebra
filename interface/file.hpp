@@ -1,10 +1,14 @@
+// Реализация чтения данных из файла.
 #ifndef FILE_HPP
 #define FILE_HPP
+// Интерфейс чтения.
 #include "IO.hpp"
+// Для контейнеров и файловых потоков.
 #include <vector>
 #include "../algebra/exception.hpp"
 #include <fstream>
 
+// Пространство имен для файловых реализаций.
 namespace file
 {
     // Читает данные из файла.
@@ -20,6 +24,7 @@ namespace file
         // Деструктор: закрывает файл, если он открыт.
         ~FileReader()
         {
+            // Если файл еще открыт, закрываем его.
             if (f.is_open())
             {
                 f.close();
@@ -44,6 +49,7 @@ namespace file
             {
                 // Берем следующую строку.
                 auto line = this->get_line();
+                // Сохраняем прочитанную строку в массив.
                 data.push_back(line);
             }
             // Закрываем файл после чтения.
@@ -57,6 +63,7 @@ namespace file
             // std::getline возвращает true, если строка прочитана.
             if (std::getline(f, str))
             {
+                // Возвращаем успешно прочитанную строку.
                 return str;
             }
             // Если ничего не прочитано, возвращаем пустую строку.
@@ -65,6 +72,7 @@ namespace file
         // Проверка: открыт ли файл.
         auto is_open() const -> bool
         {
+            // Возвращаем состояние потока.
             return f.is_open();
         }
         // Явное закрытие файла.
@@ -72,6 +80,7 @@ namespace file
         {
             if (f.is_open())
             {
+                // Закрываем поток, если он открыт.
                 f.close();
             }
         }
@@ -82,4 +91,5 @@ namespace file
     };
 
 }
+// Конец заголовка FileReader.
 #endif

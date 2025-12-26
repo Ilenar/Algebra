@@ -1,6 +1,8 @@
+// Простая "база параметров": хранит переменные и умеет конвертировать типы.
 #ifndef PARAMSDB_HPP
 #define PARAMSDB_HPP
 
+// Стандартные библиотеки для строк, контейнеров, variant и утилит типов.
 #include <string>
 #include <unordered_map>
 #include <functional>
@@ -12,7 +14,9 @@
 #include <list>
 #include <algorithm>
 #include <type_traits>
-#include "../algebra/exception.hpp"
+// Доменные исключения.
+#include "algebra/exception.hpp"
+// Пространство имен для компонентов "базы".
 namespace db
 {
     // Обертка над поддерживаемыми типами параметра.
@@ -57,6 +61,11 @@ namespace db
         auto get() -> SupportType
         {
             // Возвращаем копию variant, без проверки типа.
+            return _Value;
+        }
+        // Возвращает ссылку на значение (константная версия).
+        auto get_ref() const -> const SupportType &
+        {
             return _Value;
         }
         // Возвращает код типа (неконстантная версия).
@@ -200,33 +209,61 @@ namespace db
         static Tuple convert_params(const std::vector<Param> &params)
         {
             // Строим индекс-последовательность по размеру Tuple.
+            constexpr size_t expected = std::tuple_size_v<Tuple>;
+            if (params.size() != expected)
+            {
+                throw exc::wrong_arg_count("expected " + std::to_string(expected) +
+                                           ", got " + std::to_string(params.size()));
+            }
             return convert_params_impl<Tuple>(
                 params,
-                std::make_index_sequence<std::tuple_size_v<Tuple>>{});
+                std::make_index_sequence<expected>{});
         }
 
     private:
+        template <typename T, typename V>
+        static T coerce_value(const V &value)
+        {
+            if constexpr (std::is_lvalue_reference_v<T>)
+            {
+                if constexpr (std::is_const_v<std::remove_reference_t<T>>)
+                {
+                    return value;
+                }
+                else
+                {
+                    throw exc::type_convert_error("Non-const reference is not supported");
+                }
+            }
+            else
+            {
+                return value;
+            }
+        }
+
         template <typename T>
         // Преобразует одиночный Param в требуемый тип или кидает исключение.
         static T convert_param(const Param &p)
         {
+            using CleanT = std::remove_cv_t<std::remove_reference_t<T>>;
             // Ветка для float.
-            if constexpr (std::is_same_v<T, float>)
+            if constexpr (std::is_same_v<CleanT, float>)
             {
                 // Проверяем тип и возвращаем значение.
                 if (p.What() == 0)
-                    return std::get<float>(p.get());
+                    return coerce_value<T>(std::get<float>(p.get_ref()));
             }
             // Ветка для std::string.
-            else if constexpr (std::is_same_v<T, std::string>)
+            else if constexpr (std::is_same_v<CleanT, std::string>)
             {
                 // Проверяем тип и возвращаем значение.
                 if (p.What() == 1)
-                    return std::get<std::string>(p.get());
+                    return coerce_value<T>(std::get<std::string>(p.get_ref()));
             }
             // Иначе ошибка конвертации.
             throw exc::type_convert_error();
         }
     };
 }
+// Конец заголовка базы параметров.
 #endif

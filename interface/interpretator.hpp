@@ -1,6 +1,9 @@
+// Интерфейсы и базовая реализация валидатора токенов.
 #ifndef INTERPRETATOR_HPP
 #define INTERPRETATOR_HPP
+// Для std::string.
 #include <string>
+// Таблица синтаксиса команд.
 #include "syntax.hpp"
 
 namespace intr
@@ -59,4 +62,5 @@ namespace intr
         }
     };
 }
+// Конец заголовка валидатора.
 #endif // LIBRARY_HPP

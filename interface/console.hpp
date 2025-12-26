@@ -1,6 +1,9 @@
+// Консольный логгер для вывода сообщений в stdout.
 #ifndef CONSOLE_HPP
 #define CONSOLE_HPP
+// Интерфейс логгера.
 #include "IO.hpp"
+// Для std::cout.
 #include <iostream>
 
 namespace console
@@ -18,6 +21,7 @@ namespace console
         // Лог одной строки.
         auto log(const Str &str) -> void override
         {
+            // Прямой вывод в стандартный поток.
             std::cout << str << std::endl;
         }
         // Лог всех строк из вектора.
@@ -26,10 +30,12 @@ namespace console
             // Печатаем каждую строку в отдельной строке.
             for (auto &&obj : str)
             {
+                // Каждая строка пишется отдельно.
                 std::cout << obj << std::endl;
             }
         }
     };
 
 }
+// Конец заголовка консольного логгера.
 #endif

@@ -1,7 +1,9 @@
+// Учебные арифметические операции (не используются в основной сборке).
 #ifndef ALGEBRA_HPP
 #define ALGEBRA_HPP
 
-#include "exception.hpp"
+// Исключения и стандартные контейнеры.
+#include "algebra/exception.hpp"
 #include <vector>
 
 namespace alg
@@ -77,4 +79,5 @@ auto alg::pow(const T t, std::size_t n) -> T
     return r;
 }
 
+// Конец заголовка учебной алгебры.
 #endif //ALGEBRA_HPP

@@ -1,6 +1,8 @@
+// Таблица синтаксиса команд и их сигнатур.
 #ifndef SYNTAX_HPP
 #define SYNTAX_HPP
 
+// Стандартные библиотеки для строк, контейнеров и исключений.
 #include <fstream>
 #include <string>
 #include <any>
@@ -8,6 +10,7 @@
 #include <vector>
 #include <unordered_map>
 #include <stdexcept>
+// Утилиты для разложения сигнатур функций.
 #include "tool.hpp"
 
 namespace stx
@@ -65,10 +68,12 @@ namespace stx
             // Если сигнатура не пуста, заполняем target и args.
             if (!info.sig_code.empty())
             {
+                // Первый элемент — тип целевого аргумента.
                 line.target_arg = info.sig_code[0];
                 // Остальные типы - входные аргументы.
                 for (size_t i = 1; i < info.sig_code.size(); i++)
                 {
+                    // Добавляем тип очередного аргумента.
                     line.args.push_back(info.sig_code[i]);
                 }
             }
@@ -84,9 +89,11 @@ namespace stx
         // Получает описание команды по имени или кидает исключение.
         auto get_command(const Name &name) -> CodeLine override
         {
+            // Ищем команду в хранилище.
             auto it = commandSyntax.find(name);
             if (it == commandSyntax.end())
             {
+                // Если команды нет, бросаем исключение.
                 throw std::runtime_error(name); // исправить
             }
             // Возвращаем копию найденной записи.
@@ -96,8 +103,9 @@ namespace stx
 
     private:
         // Хранилище синтаксиса: имя -> описание команды.
-        std::unordered_map<Name, CodeLine> commandSyntax;
+    std::unordered_map<Name, CodeLine> commandSyntax;
     };
 } // namespace file
 
+// Конец заголовка синтаксиса.
 #endif // LIBRARY_HPP

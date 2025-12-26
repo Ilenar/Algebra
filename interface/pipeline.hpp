@@ -1,11 +1,15 @@
+// Базовый интерфейс конвейера: определяет общие зависимости.
 #ifndef PIPELINE_HPP
 #define PIPELINE_HPP
+// Для std::unique_ptr.
 #include <memory>
+// Компоненты конвейера.
 #include "IO.hpp"
 #include "parser.hpp"
 #include "processor.hpp"
 #include "interpretator.hpp"
 
+// Пространство имен конвейера.
 namespace pln
 {
     // Базовый конвейер обработки: reader -> parser -> validator -> executor -> logger.
@@ -39,4 +43,5 @@ namespace pln
             std::unique_ptr<IO::ILogger> logger_;
         };
     }
+// Конец заголовка пайплайна.
 #endif // LIBRARY_HPP

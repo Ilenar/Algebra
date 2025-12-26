@@ -1,6 +1,9 @@
+// Интерфейс и заглушка исполнителя команд.
 #ifndef PROCESSOR_HPP
 #define PROCESSOR_HPP
+// Для std::string.
 #include <string>
+// Пространство имен для выполнения команд.
 namespace exec
 {
     // Интерфейс исполнителя команд.
@@ -20,9 +23,11 @@ namespace exec
         ~Executor() {}
         // Возвращает пустую строку (заглушка).
         auto execute() -> std::string override{
+            // Возвращаем пробел, чтобы показать "нет результата".
             return " ";
         }
     };
 
 }
+// Конец заголовка исполнителя.
 #endif // LIBRARY_HPP

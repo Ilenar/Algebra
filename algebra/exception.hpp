@@ -1,8 +1,10 @@
+// Заголовок с доменными исключениями для проекта.
 #ifndef EXCEPTION_HPP
 #define EXCEPTION_HPP
 
 #include <string>
 
+// Пространство имен для исключений.
 namespace exc
 {
     // Базовый тип исключений библиотеки.
@@ -20,12 +22,14 @@ namespace exc
     };
 
     // Ошибка: некорректные входные данные.
+    // Ошибка: некорректные входные данные.
     struct invalid_data : public Exception
     {
         // Формирует сообщение с деталями.
         explicit invalid_data(const std::string &msg)
             : Exception("Invalid data: " + msg) {}
     };
+    // Ошибка: файл не удалось открыть.
     // Ошибка: файл не удалось открыть.
     struct file_not_open : public Exception
     {
@@ -35,6 +39,7 @@ namespace exc
     };
 
     // Ошибка: деление на ноль.
+    // Ошибка: деление на ноль.
     struct division_by_zero : public Exception
     {
         // Формирует сообщение с контекстом.
@@ -42,6 +47,7 @@ namespace exc
             : Exception("Division by zero: " + msg) {}
     };
 
+    // Ошибка: несоответствие размеров (например, матриц).
     // Ошибка: несоответствие размеров (например, матриц).
     struct dimension_mismatch : public Exception
     {
@@ -51,6 +57,7 @@ namespace exc
     };
 
     // Ошибка: требуемые данные не заданы.
+    // Ошибка: требуемые данные не заданы.
     struct unspecified_data : public Exception
     {
         // Формирует сообщение с контекстом.
@@ -58,6 +65,7 @@ namespace exc
             : Exception("Unspecified data: " + msg) {}
     };
 
+    // Ошибка: неизвестные данные.
     // Ошибка: неизвестные данные.
     struct unknown_data : public Exception
     {
@@ -67,6 +75,7 @@ namespace exc
     };
 
     // Ошибка: неопределенные данные.
+    // Ошибка: неопределенные данные.
     struct undefined_data : public Exception
     {
         // Формирует сообщение с контекстом.
@@ -74,12 +83,14 @@ namespace exc
             : Exception("Undefined data: " + msg) {}
     };
     // Ошибка: функция не найдена.
+    // Ошибка: функция не найдена.
     struct func_not_found : public Exception
     {
         // Формирует сообщение с именем функции.
         explicit func_not_found(const std::string &msg)
             : Exception("Function not found: " + msg) {}
     };
+    // Ошибка: неверное число аргументов.
     // Ошибка: неверное число аргументов.
     struct wrong_arg_count : public Exception
     {
@@ -89,6 +100,7 @@ namespace exc
 
     };
     // Ошибка: преобразование типа не удалось.
+    // Ошибка: преобразование типа не удалось.
     struct type_convert_error : public Exception
     {
         // Формирует сообщение с контекстом.
@@ -97,4 +109,5 @@ namespace exc
     };
 } // namespace exc
 
+// Конец заголовка исключений.
 #endif // EXCEPTION_HPP

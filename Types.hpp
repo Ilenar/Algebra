@@ -1,3 +1,4 @@
+// Заголовок с базовыми типами, используемыми в "базе функций".
 #ifndef TYPES_HPP
 #define TYPES_HPP
 
@@ -13,4 +14,5 @@ namespace type
     };
 }
 
+// Конец заголовка типов.
 #endif // TYPES_HPP
